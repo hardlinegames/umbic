@@ -1,0 +1,43 @@
+{
+  "name": "@hardlinegames/umbic",
+  "version": "0.1.0",
+  "description": "UMBIC - Unique Machine-Based Identifying Code. Offline, locally unique 160-bit codes from machine facts and a nanosecond clock.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "umbic": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "DESIGN.md",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
+    "test": "node --test test/*.test.ts",
+    "cli": "node src/cli.ts",
+    "prepublishOnly": "npm run check && npm run test && npm run build"
+  },
+  "keywords": [
+    "umbic",
+    "identifier",
+    "id",
+    "machine-id",
+    "offline"
+  ],
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
